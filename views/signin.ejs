@@ -6,22 +6,29 @@
 </head>
 <body>
      <%- include('./partials/navbar') %>
-      
-     <div class="container mt-4">
-           <form accept="/user/signin" method="post">
-  <div class="mb-3">
-    <label for="exampleInputEmail1" class="form-label">Email address</label>
-    <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="email">
-    <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
-  </div>
-  <div class="mb-3">
-    <label for="exampleInputPassword1" class="form-label">Password</label>
-    <input type="password" class="form-control" id="exampleInputPassword1" name="password">
-  </div>
-  <button type="submit" class="btn btn-primary">Submit</button>
-</form>
-     </div>
-     
+
+     <main class="container auth-wrap">
+       <div class="auth-card">
+         <h1>Welcome back</h1>
+         <p class="sub">Log in to write and comment on blogs.</p>
+
+         <form action="/user/signin" method="post">
+           <div class="mb-3">
+             <label for="exampleInputEmail1" class="form-label">Email address</label>
+             <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="email" placeholder="you@example.com" autocomplete="email">
+             <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+           </div>
+           <div class="mb-4">
+             <label for="exampleInputPassword1" class="form-label">Password</label>
+             <input type="password" class="form-control" id="exampleInputPassword1" name="password" placeholder="Your password" autocomplete="current-password">
+           </div>
+           <button type="submit" class="btn btn-primary">Submit</button>
+         </form>
+
+         <p class="auth-foot">New here? <a href="/user/signup">Create Account</a></p>
+       </div>
+     </main>
+
      <%- include('./partials/scripts') %>
 </body>
 </html>

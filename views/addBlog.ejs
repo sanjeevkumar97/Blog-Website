@@ -6,32 +6,51 @@
 </head>
 <body>
      <%- include('./partials/navbar') %>
-       
-    <div class="container mt-3">
 
+    <main class="container" style="max-width: 820px; padding-top: clamp(1.5rem, 4vw, 3rem); padding-bottom: 3rem;">
+
+      <h1 class="mb-1" style="font-size: clamp(1.7rem, 5vw, 2.4rem);">Write a new story</h1>
+      <p class="text-secondary mb-4">Add a cover image, a title and your thoughts.</p>
+
+      <div class="editor-card">
         <form action="/blog" method="post" enctype="multipart/form-data">
-             <div class="mb-3">
-              <label for="coverImage" class="form-lable" >Cover Image</label>
+             <div class="mb-4">
+              <label for="coverImage" class="form-label">Cover Image</label>
               <input type="file" class="form-control" id="coverImage" name="coverImage" accept="image/jpeg,image/png,image/gif,image/webp" aria-describedby="coverImage" required>
+              <img id="coverPreview" class="cover-preview" alt="Cover preview">
              </div>
 
-             <div class="mb-3">
-              <label for="title" class="form-lable" >Title</label>
-              <input type="text" class="form-control" id="title" name="title" aria-describedby="title" >
-             </div>
-            
-             <div class="mb-3">
-              <label for="body" class="form-lable" >Body</label>
-             <textarea class="form-control" id="body" name="body" ></textarea>
+             <div class="mb-4">
+              <label for="title" class="form-label">Title</label>
+              <input type="text" class="form-control" id="title" name="title" aria-describedby="title" placeholder="Give your story a title">
              </div>
 
-             <div class="mb-3">
-                 <button class="btn btn-primary">Submit</button>
+             <div class="mb-4">
+              <label for="body" class="form-label">Body</label>
+              <textarea class="form-control" id="body" name="body" rows="10" placeholder="Start writing..."></textarea>
+             </div>
+
+             <div class="d-grid d-sm-flex justify-content-sm-end">
+                 <button class="btn btn-primary px-4">Submit</button>
              </div>
         </form>
+      </div>
 
-    </div>
+    </main>
 
      <%- include('./partials/scripts') %>
+     <script>
+       (function () {
+         var input = document.getElementById('coverImage');
+         var preview = document.getElementById('coverPreview');
+         if (!input || !preview) return;
+         input.addEventListener('change', function () {
+           var file = input.files && input.files[0];
+           if (!file) { preview.style.display = 'none'; return; }
+           preview.src = URL.createObjectURL(file);
+           preview.style.display = 'block';
+         });
+       })();
+     </script>
 </body>
 </html>

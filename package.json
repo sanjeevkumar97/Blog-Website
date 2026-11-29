@@ -2,6 +2,14 @@
   "name": "blog-website",
   "version": "1.0.0",
   "description": "",
+  "homepage": "https://github.com/sanjeevkumar97/Blog-Website#readme",
+  "bugs": {
+    "url": "https://github.com/sanjeevkumar97/Blog-Website/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sanjeevkumar97/Blog-Website.git"
+  },
   "license": "ISC",
   "author": "",
   "type": "commonjs",

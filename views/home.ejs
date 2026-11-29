@@ -6,23 +6,43 @@
 </head>
 <body>
      <%- include('./partials/navbar') %>
-      
-     <div class="container" mt-3>
 
-      <div class="row row-cols-4">
+     <main class="container">
+
+      <section class="hero">
+        <span class="eyebrow">Our Blog</span>
+        <h1>Stories, ideas &amp; everything in between.</h1>
+        <p>Read the latest posts from our community of writers.</p>
+      </section>
+
+      <% if (blogs.length === 0) { %>
+        <div class="empty-state">
+          <h2>No stories yet</h2>
+          <p class="mb-0">Check back soon for fresh posts.</p>
+        </div>
+      <% } else { %>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4 g-4 pb-5">
         <% blogs.forEach(blog => { %>
           <div class="col">
-         <div class="card" style="width: 18rem;">
-  <img src="<%= blog.coverImageId ? '/blog/image/' + blog.coverImageId : blog.coverImageURL %>" class="card-img-top" alt="...">
-  <div class="card-body">
-    <h5 class="card-title"><%= blog.title %></h5>
-    <a href="/blog/<%= blog.id %>" class="btn btn-primary">View</a>
-  </div>
-</div>
-</div>
+            <div class="card blog-card">
+              <div class="thumb">
+                <img src="<%= blog.coverImageId ? '/blog/image/' + blog.coverImageId : blog.coverImageURL %>" class="card-img-top" alt="<%= blog.title %>" loading="lazy">
+              </div>
+              <div class="card-body">
+                <h5 class="card-title"><%= blog.title %></h5>
+                <a href="/blog/<%= blog.id %>" class="btn btn-primary stretched-link">View</a>
+              </div>
+            </div>
+          </div>
         <% }) %>
-        </div>
-     </div>
+      </div>
+      <% } %>
+
+     </main>
+
+     <footer class="site-foot">
+       <div class="container">&copy; <%= new Date().getFullYear() %> Blogs</div>
+     </footer>
 
      <%- include('./partials/scripts') %>
 </body>
